@@ -3,8 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.minipaymentprocessing;
-import java.util.HashMap;
-import java.util.Map;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 /**
  *
  * @author haans
@@ -26,6 +27,8 @@ public class User {  //look into private and public.
     private String name;
     private String phoneNumber;
     private double balance;
+    // Relationship: One User -> Many Transactions
+    private List<Transaction> transactions = new ArrayList<>();
     
     // Getters
      public int getId(){
@@ -73,6 +76,7 @@ public class User {  //look into private and public.
     }
     
     
+    
 
     //public User(){} 
 //  public User(int id, String name, String phoneNumber, double balance) {
@@ -117,25 +121,59 @@ public class User {  //look into private and public.
         return balance;
     }
     
-
-//        @Override
-//    public String toString() {
-//        return "User{" + "id=" + id + ", name=" + name + ", phoneNumber=" + phoneNumber + ", balance=" + balance + '}';
-//    }
+    public List<Transaction> getTransactions(){
+        return transactions;
+    }
+    
+    public void addTransaction(Transaction transaction){
+        transactions.add(transaction);
+    }
+    
+    @Override
+    public String toString() {
+        return "User{" + "id=" + id + ", name=" + name + ", phoneNumber=" + phoneNumber + ", balance=" + balance + ", transactions=" + transactions +'}';
+    }
     
     public static void main(String[] agrs) {
-        User user = new User();
-        user.setId(-1);
+        User user1 = new User();
+        user1.setUser(1, "wana","260950003991", 10.00 );
+
+        User user2 = new User();
+        user2.setUser(2, "Katrina","260950000000", 50.00 );
+        
+
+        Transaction res1 = new Transaction("TXN_1", 1, 2, 100.00, LocalDateTime.now());
+        Transaction res1_ = new Transaction("TXN_3", 1, 2, 1000.00, LocalDateTime.now());
+        Transaction res2 = new Transaction("TXN_2", 2, 1, 500.00, LocalDateTime.now());
+        
+        // Save transaction in users
+        user1.addTransaction(res1);
+        user1.addTransaction(res1_);
+        user2.addTransaction(res2);
+
+        System.out.println(user1);
+       // System.out.println(user2);
+
+        res1.markSuccess();
+        res1_.markFailed();
+        res2.markSuccess();
+        
+        System.out.println("After SUCCESS:");
+
+        System.out.println(user1);
+        
+    
+      //  System.out.println(user2);
       //  user.setUser(0, "Katrina", "970000000", 10.00);
 //        user.setName("Katrina");
 //        user.setNumber("950000000");
 //        user.setBalance(5.00);
         
 
-        System.out.println(user.deposit(50.8));
-        System.out.println(user.withdraw(20.5));
-//        System.out.println(user.withdraw(150.8));
-        System.out.println(user.checkBalance());
+//        System.out.println(user.deposit(50.8));
+//        System.out.println(user.withdraw(20.5));
+////        System.out.println(user.withdraw(150.8));
+//        System.out.println(user.checkBalance());
 //        System.out.println(user.withdraw(0));
     }
 
